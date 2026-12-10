@@ -1,1 +1,31 @@
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#20251f;background:#f5f7f3}*{box-sizing:border-box}body{margin:0}.shell{max-width:1120px;margin:auto;padding:28px 30px 22px}.topbar{display:flex;justify-content:space-between;align-items:center}.brand{display:flex;align-items:center;gap:10px;color:#20251f;text-decoration:none;font-weight:750;font-size:18px}.brand-mark{display:grid;place-items:center;width:34px;height:34px;background:#d9edcf;color:#326b35;border-radius:11px}.today{color:#778076;font-size:13px}.intro{margin:45px 0 28px;display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:10px;letter-spacing:1.6px;font-weight:800;color:#72916c;margin:0 0 9px}h1{font-size:clamp(29px,4vw,43px);letter-spacing:-1.7px;margin:0}.subtitle{color:#7a8278;margin:12px 0 0;font-size:14px}.intro-symbol{font-size:58px;font-weight:700;color:#b4d4a9;background:#e7f1e1;border-radius:25px;width:94px;height:94px;display:grid;place-items:center}.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.summary-card{background:white;border:1px solid #e9ede6;border-radius:15px;padding:19px 21px;display:flex;flex-direction:column;gap:8px;min-height:124px}.summary-card span{font-size:12px;color:#788174}.summary-card strong{font-size:25px}.summary-card small{font-size:11px;color:#929a8e}.positive{color:#57925a}.negative{color:#c17b68}.balance{background:#244d35;border-color:#244d35;color:white}.balance span,.balance small{color:#c7d9c8}.content-grid{display:grid;grid-template-columns:minmax(270px,.8fr) minmax(0,1.5fr);gap:17px;margin-top:19px}.panel{background:white;border:1px solid #e9ede6;border-radius:15px;padding:23px}.panel-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.panel-heading h2{font-size:18px;margin:0}.plus{width:30px;height:30px;border-radius:9px;background:#edf5e9;color:#4d8249;display:grid;place-items:center}form{display:flex;flex-direction:column;gap:13px}label{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:650;color:#505a4e}input,select{width:100%;border:1px solid #e4e9e0;border-radius:8px;background:white;padding:10px 11px;font:inherit;font-size:13px;color:#30382f}.optional{font-weight:400;color:#9aa197}.primary-button{background:#2d603e;color:white;border:0;border-radius:9px;padding:12px 14px;font-size:13px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between}.form-message{font-size:12px;min-height:15px;margin:0;color:#528653}.filter-select{width:auto;min-width:110px;padding:8px}.transaction-list{display:flex;flex-direction:column}.transaction{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid #f0f2ee;gap:12px}.transaction-main{display:flex;align-items:center;gap:11px;min-width:0}.transaction-icon{width:37px;height:37px;border-radius:12px;background:#f0f5ec;display:grid;place-items:center;color:#587b50;flex:none}.transaction-title{font-size:13px;font-weight:700}.transaction-meta{font-size:11px;color:#929a8e;margin-top:4px}.transaction-right{text-align:right;flex:none}.transaction-amount{font-size:13px;font-weight:750}.transaction-amount.income{color:#4d9254}.transaction-amount.expense{color:#bd725e}.delete-button{border:0;background:transparent;color:#a1a89e;font-size:11px;cursor:pointer;padding:4px 0}.empty-state{text-align:center;color:#929a8e;padding:35px 10px;font-size:13px}footer{text-align:center;color:#9aa197;font-size:11px;margin:22px 0 0}@media(max-width:720px){.shell{padding:20px 16px}.intro{margin:35px 0 22px}.intro-symbol{width:66px;height:66px;font-size:39px}.summary-grid{gap:8px}.summary-card{padding:14px 11px;min-height:110px}.summary-card strong{font-size:18px}.content-grid{grid-template-columns:1fr}.panel{padding:19px}}
+/* Monthly insights */
+.insights{margin-top:19px}
+.month-picker{display:flex;align-items:center;gap:9px;flex-direction:row}
+.month-picker select{min-width:150px}
+.monthly-totals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.mini-summary{background:#f7f9f5;border:1px solid #edf0ea;border-radius:11px;padding:14px 16px;display:flex;flex-direction:column;gap:7px}
+.mini-summary span{font-size:11px;color:#788174}
+.mini-summary strong{font-size:19px}
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chart-card{border:1px solid #edf0ea;border-radius:12px;padding:17px;min-width:0}
+.chart-card h3{font-size:14px;margin:0}
+.chart-note{font-size:11px;color:#929a8e;margin:5px 0 14px}
+.monthly-chart{height:150px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;align-items:end;border-bottom:1px solid #e8ece5;padding:0 4px}
+.month-column{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;min-width:0}
+.month-bars{height:120px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:4px}
+.month-bar{width:min(18px,40%);min-height:0;border-radius:5px 5px 0 0}
+.month-bar.income{background:#79ad78}
+.month-bar.expense{background:#d99a83}
+.month-column>span{font-size:10px;color:#7e887b;white-space:nowrap}
+.chart-legend{display:flex;gap:15px;margin-top:12px;font-size:10px;color:#778174}
+.chart-legend span{display:flex;align-items:center;gap:5px}
+.chart-legend i{width:8px;height:8px;border-radius:3px;display:inline-block}
+.legend-income{background:#79ad78}.legend-expense{background:#d99a83}
+.category-chart{display:flex;flex-direction:column;gap:14px;max-height:190px;overflow:auto}
+.category-row{display:flex;flex-direction:column;gap:6px}
+.category-header{display:flex;justify-content:space-between;gap:10px;font-size:11px}
+.category-header span{color:#566052}.category-header strong{font-size:11px}
+.category-track{height:7px;border-radius:9px;background:#eef1eb;overflow:hidden}
+.category-fill{height:100%;border-radius:9px;background:#79a878}
+@media(max-width:720px){.monthly-totals{gap:7px}.mini-summary{padding:12px 9px}.mini-summary strong{font-size:15px}.charts-grid{grid-template-columns:1fr}.month-picker{align-items:flex-start;flex-direction:column;gap:4px}.month-picker select{min-width:125px}}
