@@ -1,5 +1,7 @@
+import csv
 from datetime import date
-from flask import Flask, jsonify, render_template, request
+from io import StringIO
+from flask import Flask, jsonify, render_template, request, Response
 from database import get_db, init_db
 
 app = Flask(__name__)
@@ -15,6 +17,40 @@ def transactions():
     rows = db.execute("SELECT id, entry_type, category, amount, description, transaction_date FROM transactions ORDER BY transaction_date DESC, id DESC").fetchall()
     db.close()
     return jsonify([dict(row) for row in rows])
+
+@app.get("/api/transactions/export")
+def export_transactions():
+    db = get_db()
+    rows = db.execute(
+        "SELECT entry_type, category, amount, description, transaction_date "
+        "FROM transactions ORDER BY transaction_date DESC, id DESC"
+    ).fetchall()
+    db.close()
+
+    output = StringIO()
+    writer = csv.writer(output)
+    writer.writerow(["Type", "Category", "Amount (INR)", "Description", "Date"])
+
+    def safe_cell(value):
+        text = str(value if value is not None else "")
+        if text.startswith(("=", "+", "-", "@", "\t", "\r")):
+            return "'" + text
+        return text
+
+    for row in rows:
+        writer.writerow([
+            safe_cell(row["entry_type"]),
+            safe_cell(row["category"]),
+            f'{row["amount"]:.2f}',
+            safe_cell(row["description"]),
+            safe_cell(row["transaction_date"]),
+        ])
+
+    return Response(
+        output.getvalue(),
+        mimetype="text/csv; charset=utf-8",
+        headers={"Content-Disposition": "attachment; filename=expense-transactions.csv"}
+    )
 
 @app.post("/api/transactions")
 def add_transaction():
