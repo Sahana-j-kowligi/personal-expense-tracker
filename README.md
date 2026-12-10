@@ -11,6 +11,7 @@ A full-stack personal finance tracker built with Python, Flask, SQLite, HTML, CS
 - See a category-wise breakdown of monthly spending.
 - Filter transactions by income or expense.
 - Delete transactions.
+- Export all transactions to a spreadsheet-friendly CSV file.
 - Store data locally in SQLite.
 
 ## Tech stack
@@ -61,7 +62,6 @@ personal-expense-tracker/
 ```
 
 ## Planned improvements
-- Export transactions to CSV.
 - Edit existing transactions.
 - Category budget limits.
 
