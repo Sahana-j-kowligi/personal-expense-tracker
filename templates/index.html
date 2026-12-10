@@ -4,6 +4,18 @@
 <header class="topbar"><a class="brand" href="#"><span class="brand-mark">P</span>Pennywise</a><span id="today" class="today"></span></header>
 <section class="intro"><div><p class="eyebrow">PERSONAL FINANCE</p><h1>Know where your money goes.</h1><p class="subtitle">A simple place to track income, expenses and everyday spending.</p></div><div class="intro-symbol">₹</div></section>
 <section class="summary-grid"><article class="summary-card balance"><span>Total balance</span><strong id="balance">₹0.00</strong><small>Income minus expenses</small></article><article class="summary-card"><span>Total income</span><strong id="income">₹0.00</strong><small class="positive">Money received</small></article><article class="summary-card"><span>Total expenses</span><strong id="expenses">₹0.00</strong><small class="negative">Money spent</small></article></section>
+<section class="insights panel">
+  <div class="panel-heading"><div><p class="eyebrow">MONTHLY OVERVIEW</p><h2>Understand your spending</h2></div><label class="month-picker">Month<select id="month-filter" aria-label="Choose month"></select></label></div>
+  <div class="monthly-totals">
+    <article class="mini-summary"><span>Income this month</span><strong id="month-income">₹0.00</strong></article>
+    <article class="mini-summary"><span>Expenses this month</span><strong id="month-expenses">₹0.00</strong></article>
+    <article class="mini-summary"><span>Net this month</span><strong id="month-net">₹0.00</strong></article>
+  </div>
+  <div class="charts-grid">
+    <section class="chart-card"><h3>Six-month trend</h3><p class="chart-note">Income and expenses by month</p><div id="monthly-chart" class="monthly-chart"></div><div class="chart-legend"><span><i class="legend-income"></i>Income</span><span><i class="legend-expense"></i>Expenses</span></div></section>
+    <section class="chart-card"><h3>Spending by category</h3><p class="chart-note">Expenses in the selected month</p><div id="category-chart" class="category-chart"></div></section>
+  </div>
+</section>
 <section class="content-grid"><article class="panel"><div class="panel-heading"><div><p class="eyebrow">NEW ENTRY</p><h2>Add transaction</h2></div><span class="plus">＋</span></div><form id="transaction-form">
 <label>Transaction type<select id="entry-type" required><option value="expense">Expense</option><option value="income">Income</option></select></label>
 <label>Category<select id="category" required><option value="">Choose a category</option><option>Food</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Education</option><option>Health</option><option>Entertainment</option><option>Salary</option><option>Freelance</option><option>Other</option></select></label>
